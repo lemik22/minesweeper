@@ -1,0 +1,10 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="64" height="64" fill="#C6C6C6"/>
+<rect width="6" height="64" fill="#808080"/>
+<rect width="64" height="6" fill="#808080"/>
+<path d="M64 64H0L2 61H64V64Z" fill="#808080"/>
+<path d="M64 64H61V5L64 0V64Z" fill="#808080"/>
+<path d="M50.5 16.4375H56V30.1875H50.5V16.4375Z" fill="black"/>
+<path d="M56 24.6875V30.1875H42.25V24.6875H56Z" fill="black"/>
+<path d="M12 34C12 21.8498 21.8498 12 34 12C43.2331 12 51.1373 17.6877 54.4009 25.75H48.2924C45.44 20.8179 40.1071 17.5 34 17.5C24.8872 17.5 17.5 24.8872 17.5 34C17.5 43.1128 24.8872 50.5 34 50.5C43.1128 50.5 50.5 43.1128 50.5 34H56C56 46.1502 46.1502 56 34 56C21.8498 56 12 46.1502 12 34Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
+</svg>

@@ -1,0 +1,40 @@
+.top-panel {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  align-items: center;
+  padding: 0 3%;
+}
+
+.top-panel-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  width: auto;
+  background-color: #000;
+}
+
+.top-panel-icon {
+  aspect-ratio: 1 / 1;
+  background-size: contain;
+}
+
+.mine-icon {
+  background-image: url("./icons/mine.svg");
+}
+
+.reset-icon {
+  background-image: url("./icons/reset.svg");
+  cursor: pointer;
+  height: 100%;
+  background-color: transparent;
+}
+
+.reset-icon:active {
+  background-image: url("./icons/reset-active.svg");
+}
+
+.time-icon {
+  background-image: url("./icons/time.svg");
+}

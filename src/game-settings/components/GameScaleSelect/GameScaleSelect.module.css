@@ -1,0 +1,9 @@
+.select {
+  height: fit-content;
+  cursor: pointer;
+  background-color: #393939;
+  border: 2px solid rgb(110, 110, 110);
+  color: white;
+  padding: 5px;
+  border-radius: 8px;
+}

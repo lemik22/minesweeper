@@ -1,0 +1,62 @@
+
+.cell {
+  background-size: contain;
+  cursor: pointer;
+}
+
+.closed {
+  background-image: url("icons/closed.svg");
+}
+
+.pressed {
+  background-image: url("./icons/opened.svg");
+}
+
+.flagged {
+  background-image: url("icons/flagged.svg");
+}
+
+.mine {
+  background-image: url("icons/mine.svg");
+  cursor: default;
+}
+
+.exploded-mine {
+  background-image: url("icons/exploded-mine.svg");
+  cursor: default;
+}
+
+.flagged-mine {
+  background-image: url("icons/flagged-mine.svg");
+  cursor: default;
+}
+
+.num_0 {
+  background-image: url("icons/opened.svg");
+  cursor: default;
+}
+
+.num_1 {
+  background-image: url("icons/1.svg");
+}
+.num_2 {
+  background-image: url("icons/2.svg");
+}
+.num_3 {
+  background-image: url("icons/3.svg");
+}
+.num_4 {
+  background-image: url("icons/4.svg");
+}
+.num_5 {
+  background-image: url("icons/5.svg");
+}
+.num_6 {
+  background-image: url("icons/6.svg");
+}
+.num_7 {
+  background-image: url("icons/7.svg");
+}
+.num_8 {
+  background-image: url("icons/8.svg");
+}

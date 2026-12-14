@@ -1,0 +1,9 @@
+.customConfig {
+  visibility: hidden;
+  display: flex;
+  gap: 10px;
+}
+
+.customConfig.show {
+  visibility: visible;
+}

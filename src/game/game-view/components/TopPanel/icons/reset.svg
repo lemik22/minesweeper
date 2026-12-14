@@ -1,0 +1,10 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="64" height="64" fill="#C6C6C6"/>
+<rect width="5" height="64" fill="#F9F9F9"/>
+<rect width="64" height="5" fill="#F9F9F9"/>
+<path d="M64 64H0L5 59H64V64Z" fill="#808080"/>
+<path d="M64 64H59V5L64 0V64Z" fill="#808080"/>
+<path d="M9 32C9 19.2975 19.2975 9 32 9C41.6528 9 49.9163 14.9462 53.3282 23.375H46.9421C43.96 18.2187 38.3847 14.75 32 14.75C22.473 14.75 14.75 22.473 14.75 32C14.75 41.527 22.473 49.25 32 49.25C41.527 49.25 49.25 41.527 49.25 32H55C55 44.7025 44.7025 55 32 55C19.2975 55 9 44.7025 9 32Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
+<path d="M49.25 12.5938H55V26.9688H49.25V12.5938Z" fill="black"/>
+<path d="M55 21.2188V26.9688H40.625V21.2188H55Z" fill="black"/>
+</svg>

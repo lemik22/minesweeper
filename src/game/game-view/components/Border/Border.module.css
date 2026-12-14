@@ -1,0 +1,15 @@
+.border-default {
+  border-style: solid;
+  border-top-color: #F9F9F9;
+  border-left-color: #F9F9F9;
+  border-right-color: #808080;
+  border-bottom-color: #808080;
+}
+
+.border-inverse {
+  border-style: solid;
+  border-top-color: #808080;
+  border-left-color: #808080;
+  border-right-color: #F9F9F9;
+  border-bottom-color: #F9F9F9;
+}

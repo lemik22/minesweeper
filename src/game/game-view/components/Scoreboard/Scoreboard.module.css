@@ -1,0 +1,60 @@
+.scoreboard {
+  display: flex;
+  height: 100%;
+  gap: 8px;
+  background-color: black;
+}
+
+.score-item {
+  background-size: contain;
+  height: 100%;
+  aspect-ratio: 57 / 102;
+}
+
+.minus {
+  background-image: url("./icons/minus.svg");
+}
+
+.empty {
+  background-image: url("./icons/empty.svg");
+}
+
+.num-0 {
+  background-image: url("./icons/0.svg");
+}
+
+.num-1 {
+  background-image: url("./icons/1.svg");
+}
+
+.num-2 {
+  background-image: url("./icons/2.svg");
+}
+
+.num-3 {
+  background-image: url("./icons/3.svg");
+}
+
+.num-4 {
+  background-image: url("./icons/4.svg");
+}
+
+.num-5 {
+  background-image: url("./icons/5.svg");
+}
+
+.num-6 {
+  background-image: url("./icons/6.svg");
+}
+
+.num-7 {
+  background-image: url("./icons/7.svg");
+}
+
+.num-8 {
+  background-image: url("./icons/8.svg");
+}
+
+.num-9 {
+  background-image: url("./icons/9.svg");
+}
