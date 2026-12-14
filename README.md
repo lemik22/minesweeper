@@ -1,76 +1,75 @@
-# React + TypeScript + Vite
+# [ИГРАТЬ](https://lemik22.github.io/minesweeper/) в классический Сапёр в браузере
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Как играть
+Успех в сапёре строится на дедукции, а не на удаче. Ваша задача открыть все клетки на поле, под которыми нет мин.
 
-Currently, two official plugins are available:
+**Логика поля:**
+- Мины размещаются на поле случайным образом.
+- Цифры появляются при открытии клетки и показывают, сколько мин находится в соседних клетках (сверху, снизу, слева, справа и по четырём диагоналям). Например, цифра "3" означает, что среди восьми соседних клеток ровно три — мины.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Логика продвижения:**
+- Если количество закрытых соседей равно числу на клетке, значит, все эти соседи — мины. Ставьте на них флажки.
+- Если вокруг цифры уже стоит ровно столько флажков, сколько она показывает, все остальные закрытые соседи этой клетки безопасны. Их можно открывать.
 
-## React Compiler
+## Уровни сложности
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+| Уровень | Поле  | Мин |
+| ------- | ----- | --- |
+| Easy    | 9×9   | 10  |
+| Medium  | 16×16 | 40  |
+| Hard    | 30×16 | 99  |
+| Custom  | x×y   | n   |
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+## Управление
 
-## Expanding the ESLint configuration
+| Действие                | Мышь                                   | Палец              |
+| ----------------------  | -------------------------------------- | ------------------ |
+| Открыть клетку          | Левая кнопка                           | Короткое касание   |
+| Поставить / снять флаг  | Правая кнопка                          | Долгое нажатие     |
+| Открыть соседние клетки | Левая кнопка по цифре                  | Касание по цифре   |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Локальный запуск
 
-```js
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
+Нужен [Node.js](https://nodejs.org/) (рекомендуется v24.24.0 LTS).
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```bash
+git clone https://github.com/lemik22/minesweeper.git
+cd minesweeper
+npm ci
+npm run build
+npm run preview
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Откройте адрес, который будет указан в терминале. Обычно `http://localhost:4173`.
 
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
+## Технологии
 
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+- [React](https://react.dev/), [TypeScript](https://www.typescriptlang.org/)
+- [Zustand](https://github.com/pmndrs/zustand)
+- CSS Modules и [clsx](https://github.com/lukeed/clsx)
+
+## Архитектура
+
+Игровая логика отделена от интерфейса: `GameModel` ничего не знает про React.
+Компоненты подключаются к моделям через `useSyncExternalStore`, и каждая клетка подписана только на своё состояние. Поэтому при открытии, перерисовываются лишь изменившиеся клетки.
+
 ```
+src/
+├── app/                   # точка входа, корневой компонент, глобальные стили
+├── game/
+│   ├── game-logic/        # чистая игровая логика(без react): GameConfig, GameModel, CellModel
+│   ├── game-interaction/  # перевод событий ввода в действия
+│   ├── game-session/      # GameSession и zustand-стор текущей игры
+│   ├── game-view/         # игровые компоненты: Field, Cell, TopPanel, Scoreboard
+│   └── mouse-info/        # определение нажатых кнопок мыши
+├── game-settings/         # выбор сложности, масштаб
+└── ui/                    # базовые ui компоненты: Button, Input, Container
+```
+
+## Вклад в проект
+
+Баги и идеи приветствуются: создайте [issue](../../issues) или отправьте pull request.
+
+## Лицензия
+
+Укажите лицензию проекта и добавьте файл `LICENSE`.
