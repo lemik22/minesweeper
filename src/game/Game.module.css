@@ -1,4 +1,9 @@
+.game-wrapper {
+  display: flex;
+}
+
 .game {
+  margin: 0 auto;
   display: inline-flex;
   flex-direction: column;
   background-color: #C6C6C6;

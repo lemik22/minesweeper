@@ -16,21 +16,23 @@ export function Game() {
   const gameItemBorderWidth = gameScale * 0.15
   
   return (
-    <Border width={gameBorderWidth} >
-      <div
-        className={styles['game']}
-        style={{
-          padding: gameFrameWidth,
-          gap: gameFrameWidth
-        }}
-      >
-        <Border width={gameItemBorderWidth} variant='inverse'>
-          <TopPanel gameSession={gameSession} />
-        </Border>
-        <Border width={gameItemBorderWidth} variant='inverse'>
-          <Field gameSession={gameSession} />
-        </Border>
-      </div>
-    </Border>
+    <div className={styles['game-wrapper']}>
+      <Border width={gameBorderWidth} >
+        <div
+          className={styles['game']}
+          style={{
+            padding: gameFrameWidth,
+            gap: gameFrameWidth
+          }}
+        >
+          <Border width={gameItemBorderWidth} variant='inverse'>
+            <TopPanel gameSession={gameSession} />
+          </Border>
+          <Border width={gameItemBorderWidth} variant='inverse'>
+            <Field gameSession={gameSession} />
+          </Border>
+        </div>
+      </Border>
+    </div>
   )
 }
