@@ -16,7 +16,7 @@ export function GameScaleSelect() {
           key={index}
           value={value}
         >
-          {value+'🔎'}
+          {'🔎 '+value}
         </option>
       ))}
     </select>
