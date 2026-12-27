@@ -3,7 +3,7 @@ import { useGameScaleStore } from "@/game/game-view/hooks/useGameScaleStore"
 
 export function GameScaleSelect() {
   const { gameScale, setGameScale } = useGameScaleStore()
-  const optionValues = [30, 40, 50, 60, 70, 80, 90, 100]
+  const optionValues = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
   
   return (
     <select
@@ -16,7 +16,7 @@ export function GameScaleSelect() {
           key={index}
           value={value}
         >
-          {value+'🔎'}
+          {'🔎 '+value}
         </option>
       ))}
     </select>
